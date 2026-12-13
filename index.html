@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Wyvern Central – App installieren</title>
+<meta name="theme-color" content="#01050b">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#01050b;color:#e6edf3;font:16px/1.5 system-ui,-apple-system,sans-serif;padding:24px;box-sizing:border-box}
+.box{max-width:420px;text-align:center}
+img{width:140px;height:140px;border-radius:50%;display:block;margin:0 auto 18px}
+h1{margin:0;font-size:28px;letter-spacing:4px}h1 span{color:#22d3ee}
+.sub{color:#8a949d;letter-spacing:3px;font-size:12px;margin:6px 0 28px}
+button,a.btn{display:block;width:100%;box-sizing:border-box;padding:15px;border-radius:12px;font-size:17px;font-weight:600;border:0;margin:10px 0;text-decoration:none;cursor:pointer}
+button{background:#22d3ee;color:#01050b}a.btn{background:#121a22;color:#e6edf3;border:1px solid #22d3ee55}
+.hint{color:#8a949d;font-size:14px;margin-top:18px}
+</style></head>
+<body><div class="box">
+<img src="icon-512.png" alt="Wyvern A.I. Logo">
+<h1>WYVERN<span>AI</span></h1><div class="sub">CENTRAL</div>
+<button id="inst" hidden>App installieren</button>
+<a class="btn" href="start.html">Wyvern Central öffnen</a>
+<p class="hint" id="hint">Zum Installieren in Chrome oben rechts auf ⋮ tippen und „App installieren“ bzw. „Zum Startbildschirm hinzufügen“ wählen.</p>
+</div>
+<script>
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+let ev = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); ev = e; document.getElementById("inst").hidden = false; });
+document.getElementById("inst").onclick = async () => { if (!ev) return; ev.prompt(); await ev.userChoice; ev = null; document.getElementById("inst").hidden = true; };
+addEventListener("appinstalled", () => { document.getElementById("hint").textContent = "✓ Installiert – du findest Wyvern Central jetzt mit eurem Logo auf dem Startbildschirm."; });
+if (matchMedia("(display-mode: standalone)").matches) location.replace("start.html");
+</script></body></html>
